@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SportApp - Administration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header>
+            <h1>Tableau de Bord Admin 🛡️</h1>
+            <button onclick="location.href='dashboard.html'" class="small-btn">Mon Profil</button>
+            <button id="logoutBtn" class="small-btn">Déconnexion</button>
+        </header>
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Rechercher un athlète (nom ou email)..." onkeyup="filtrerAthletes()">
+    </div>
+        <section class="user-list-section">
+            <h3>Liste des Athlètes</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Prénom</th>
+                        <th>Email</th>
+                        <th>Rôle</th>
+                        <th>Statut Premium</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="userTableBody">
+                    </tbody>
+            </table>
+        </section>
+    </div>
+    <script src="admin-script.js"></script>
+</body>
+</html>

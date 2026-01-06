@@ -1,0 +1,176 @@
+:root {
+    --primary: #e94560;
+    --bg: #1a1a2e;
+    --card: #16213e;
+    --text: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+}
+
+.container { max-width: 1000px; margin: auto; padding: 20px; }
+
+.navbar {
+    background: var(--card);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--primary);
+}
+
+.card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.big-number { font-size: 2.5rem; font-weight: bold; color: var(--primary); }
+
+.progress-container {
+    background: #0f3460;
+    border-radius: 10px;
+    height: 25px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    background: var(--primary);
+    height: 100%;
+    width: 0%;
+    transition: width 0.5s;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+input, select {
+    background: #0f3460;
+    border: 1px solid #415a77;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 5px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.coach-section { border-left: 5px solid #00d2ff; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: #1a1a2e;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #415a77;
+}
+
+th {
+    background-color: #0f3460;
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+tr:hover {
+    background: #16213e;
+}
+
+.score-card {
+    background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+    border: 1px solid var(--primary);
+}
+
+/* Couleurs d'alerte */
+.status-good { color: #2ecc71; font-weight: bold; }   /* Vert */
+.status-warn { color: #f1c40f; font-weight: bold; }   /* Jaune */
+.status-danger { color: #e74c3c; font-weight: bold; } /* Rouge */
+
+/* Badge pour le conseil du coach */
+.coach-bubble {
+    background: #0f3460;
+    border-left: 5px solid var(--primary);
+    padding: 15px;
+    margin-top: 10px;
+    font-style: italic;
+    border-radius: 0 10px 10px 0;
+}
+
+/* Animation pour les alertes */
+@keyframes pulse-red {
+    0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+}
+.alert-pulse { animation: pulse-red 2s infinite; }
+
+.workout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.day-card {
+    background: #1a1a2e;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #415a77;
+}
+
+.day-card span {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.day-card p {
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.timer-display {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--primary);
+    text-align: center;
+    margin: 10px 0;
+    font-family: 'Courier New', Courier, monospace;
+    background: #0f3460;
+    border-radius: 10px;
+    padding: 10px;
+}
+.timer-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}

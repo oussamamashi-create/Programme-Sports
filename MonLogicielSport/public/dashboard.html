@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportApp - Dashboard Intégral</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">SportApp ⚡</div>
+        <div class="nav-right">
+            <span id="displayPrenom" style="margin-right: 15px; font-weight: bold;">Chargement...</span>
+            <button onclick="logout()" class="btn-logout">Quitter</button>
+        </div>
+    </nav>
+
+    <div class="container" style="margin-bottom: 0; padding-bottom: 0;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h2 style="color: white; margin: 0;">Tableau de bord</h2>
+            <button onclick="genererPDF()" class="btn-primary" style="background: #27ae60; border: none;">📥 Télécharger le Bilan PDF</button>
+        </div>
+    </div>
+
+    <div class="container" id="bilan-a-imprimer">
+        
+        <div class="card score-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>🌟 Mon État de Forme</h3>
+                <div style="text-align: right;">
+                    <span id="scoreGlobal" class="big-number">--</span><span style="font-size: 1.5rem; color: #e94560;">%</span>
+                </div>
+            </div>
+            <div class="progress-container" style="background: rgba(255,255,255,0.1); border-radius: 10px; height: 12px; margin: 15px 0;">
+                <div id="scoreBar" class="progress-bar" style="width: 0%; height: 100%; border-radius: 10px; transition: 1s ease-in-out;"></div>
+            </div>
+            <div id="analyseBlock" class="coach-bubble" style="display:none;">
+                <p id="coachRecommendation" style="margin: 0; line-height: 1.5;"></p>
+            </div>
+        </div>
+
+        <div class="card timer-section">
+            <h3>⏱️ Chronomètre Test Ruffier (45s)</h3>
+            <div id="timerDisplay" class="timer-display" style="font-size: 3rem; text-align: center; color: #e94560; font-family: monospace; background: #0f3460; padding: 10px; border-radius: 8px; margin: 10px 0;">00:45</div>
+            <div style="display: flex; gap: 10px;">
+                <button onclick="demarrerChrono(45)" class="btn-primary" style="flex: 2; background: #f39c12; border:none;">Démarrer les 30 squats</button>
+                <button onclick="resetChrono()" class="btn-logout" style="flex: 1;">Reset</button>
+            </div>
+            <p id="timerStatus" style="font-size: 0.8rem; color: #8892b0; text-align: center; margin-top: 5px;"></p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="card">
+                <h3>⚖️ Profil Physique</h3>
+                <form id="profileForm">
+                    <div class="input-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <input type="number" id="poids" placeholder="Poids (kg)" step="0.1">
+                        <input type="number" id="cible" placeholder="Objectif (kg)">
+                    </div>
+                    <div class="input-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                        <input type="number" id="taille" placeholder="Taille (cm)">
+                        <input type="number" id="age" placeholder="Âge">
+                    </div>
+                    <select id="genre" style="width: 100%; margin-top: 10px; padding: 10px; border-radius: 5px; background: #1a1a2e; color: white;">
+                        <option value="M">Homme</option>
+                        <option value="F">Femme</option>
+                    </select>
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">Mettre à jour le profil</button>
+                </form>
+                <div style="margin-top: 15px; padding: 10px; background: #0f3460; border-radius: 5px;">
+                    <p style="margin: 5px 0;">IMC : <strong id="imcValue" style="color: #e94560;">--</strong></p>
+                    <p style="margin: 5px 0;">Métabolisme : <strong id="calorieValue" style="color: #2ecc71;">--</strong> kcal/jour</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🧠 Équilibre de Vie</h3>
+                <div style="height: 180px;">
+                    <canvas id="radarChart"></canvas>
+                </div>
+                <div class="sliders" style="margin-top: 10px;">
+                    <label style="font-size: 0.8rem;">Sommeil / Stress / Énergie</label>
+                    <input type="range" id="qSommeil" min="1" max="10" style="width: 100%;">
+                    <input type="range" id="qStress" min="1" max="10" style="width: 100%;">
+                    <input type="range" id="qEnergie" min="1" max="10" style="width: 100%;">
+                </div>
+                <button onclick="enregistrerBienEtre()" class="btn-primary" style="width: 100%; margin-top: 10px; background: #9b59b6; border: none;">Valider ma forme</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="card">
+                <h3>❤️ Tension & Cœur</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <input type="number" id="sys" placeholder="Tension Sys.">
+                    <input type="number" id="dia" placeholder="Tension Dia.">
+                </div>
+                <p style="font-size: 0.8rem; margin: 10px 0 5px 0;">Pouls (Repos / Effort / Récup) :</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px;">
+                    <input type="number" id="p1" placeholder="P1">
+                    <input type="number" id="p2" placeholder="P2">
+                    <input type="number" id="p3" placeholder="P3">
+                </div>
+                <button onclick="calculerSante()" class="btn-primary" style="width: 100%; margin-top: 10px;">Enregistrer le test</button>
+            </div>
+
+            <div class="card nutrition-section">
+                <h3>🥗 Menu Sportif Conseillé</h3>
+                <div id="caloriesBesoin" style="font-size: 0.7rem; color: #8892b0; margin-bottom: 10px;">Calcul en cours...</div>
+                <div style="font-size: 0.9rem;">
+                    <div style="margin-bottom: 8px;">🥣 <strong>Matin :</strong> <span id="pDej">--</span></div>
+                    <div style="margin-bottom: 8px;">🍗 <strong>Midi :</strong> <span id="dej">--</span></div>
+                    <div>🐟 <strong>Soir :</strong> <span id="diner">--</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card workout-section">
+            <h3>🏋️ Mon Planning Hebdomadaire</h3>
+            <p id="workoutType" style="color: #f1c40f; font-weight: bold; font-size: 0.9rem; margin-bottom: 10px;"></p>
+            <div class="workout-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;">
+                <div class="day-card"><span>Lun</span><p id="day1" style="font-size: 0.7rem;">-</p></div>
+                <div class="day-card"><span>Mar</span><p id="day2" style="font-size: 0.7rem;">-</p></div>
+                <div class="day-card"><span>Mer</span><p id="day3" style="font-size: 0.7rem;">-</p></div>
+                <div class="day-card"><span>Jeu</span><p id="day4" style="font-size: 0.7rem;">-</p></div>
+                <div class="day-card"><span>Ven</span><p id="day5" style="font-size: 0.7rem;">-</p></div>
+                <div class="day-card"><span>Sam</span><p id="day6" style="font-size: 0.7rem;">-</p></div>
+                <div class="day-card"><span>Dim</span><p id="day7" style="font-size: 0.7rem;">-</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📈 Évolution de ma Masse (Poids)</h3>
+            <div style="height: 200px;">
+                <canvas id="weightChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📜 Historique Cardiaque (Derniers tests)</h3>
+            <div class="table-container" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                    <thead style="background: #0f3460;">
+                        <tr>
+                            <th style="padding: 10px; text-align: left;">Date</th>
+                            <th style="padding: 10px; text-align: left;">Tension</th>
+                            <th style="padding: 10px; text-align: left;">Ruffier</th>
+                            <th style="padding: 10px; text-align: left;">Interprétation</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodySante"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div> <script src="dashboard-script.js"></script>
+</body>
+</html>

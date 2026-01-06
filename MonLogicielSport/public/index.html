@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SportApp - Connexion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h1>🏃‍♂️ SportApp</h1>
+        <p>Connectez-vous pour voir vos performances</p>
+        
+        <form id="loginForm">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="mdp" placeholder="Mot de passe" required>
+            <button type="submit" class="btn-primary">Se connecter</button>
+        </form>
+
+        <hr>
+        <h3>Pas encore de compte ?</h3>
+        <form id="registerForm">
+            <input type="text" id="regPrenom" placeholder="Prénom" required>
+            <input type="email" id="regEmail" placeholder="Email" required>
+            <input type="password" id="regMdp" placeholder="Mot de passe" required>
+            <button type="submit" class="btn-secondary">S'inscrire</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

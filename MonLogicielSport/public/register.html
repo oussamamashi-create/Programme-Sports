@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SportApp - Inscription</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-container register-wide">
+        <h1>Créer un compte</h1>
+        <form id="registerForm">
+            <div class="row">
+                <input type="text" id="prenom" placeholder="Prénom" required>
+                <input type="text" id="nom" placeholder="Nom" required>
+            </div>
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Mot de passe" required>
+            
+            <div class="row">
+                <input type="text" id="profession" placeholder="Profession">
+                <input type="date" id="date_naissance" required title="Date de naissance">
+            </div>
+
+            <button type="submit">S'inscrire gratuitement</button>
+        </form>
+        <p><a href="index.html" style="color: #adb5bd; font-size: 0.8rem;">Déjà inscrit ? Se connecter</a></p>
+        <div id="message" class="error-message"></div>
+    </div>
+    <script src="register-script.js"></script>
+</body>
+</html>
